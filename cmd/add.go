@@ -59,10 +59,10 @@ The "add" command also supports the following aliases: "+", "create", "new".`,
 		task := Task{
 			Description: description,
 			Priority:    priority,
-			Completed:   false,
+			Status:      false,
 			CreatedAt:   time.Now(),
 		}
-		res, err := database.DB.Exec("INSERT INTO tasks(description, priority, completed, due_date) VALUES (?, ?, ?, ?)", task.Description, task.Priority, task.Completed, dueValue)
+		res, err := database.DB.Exec("INSERT INTO tasks(description, priority, status, due_date) VALUES (?, ?, ?, ?)", task.Description, task.Priority, task.Status, dueValue)
 		if err != nil {
 			fmt.Println("❌ Could not add task. Please try again.")
 			// Log the real error for debugging

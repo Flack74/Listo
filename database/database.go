@@ -21,6 +21,7 @@ func InitDB() {
     CREATE TABLE IF NOT EXISTS tasks (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         description TEXT NOT NULL,
+        status TEXT NOT NULL,
         priority TEXT,
         completed BOOLEAN DEFAULT 0,
         created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
